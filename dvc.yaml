@@ -10,19 +10,19 @@ stages:
       - sampler
       - encoder
     outs:
-      - data/processed/X_train_v1.csv
-      - data/processed/y_train_v1.csv
-      - data/processed/X_test_v1.csv
-      - data/processed/y_test_v1.csv
+      - X_train_v1.csv
+      - y_train_v1.csv
+      - X_test_v1.csv
+      - y_test_v1.csv
 
   train:
     cmd: python train.py
     deps:
       - train.py
-      - data/processed/X_train_v1.csv
-      - data/processed/y_train_v1.csv
-      - data/processed/X_test_v1.csv
-      - data/processed/y_test_v1.csv
+      - X_train_v1.csv
+      - y_train_v1.csv
+      - X_test_v1.csv
+      - y_test_v1.csv
     params:
       - model
     outs:
