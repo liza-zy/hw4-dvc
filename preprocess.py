@@ -9,6 +9,7 @@ with open("params.yaml") as f:
 
 features = pd.read_csv("features.csv")
 targets = pd.read_csv("targets.csv").squeeze("columns")
+targets = targets.astype(str).fillna("missing")
 
 X_bal, y_bal = RandomOverSampler(sampling_strategy=P["sampler"]["strategy"],
                                  random_state=P["split"]["random_state"]).fit_resample(features, targets)
