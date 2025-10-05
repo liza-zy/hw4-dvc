@@ -7,8 +7,8 @@ from pathlib import Path
 with open("params.yaml") as f:
     P = yaml.safe_load(f)
 
-features = pd.read_csv("data/features.csv")
-targets = pd.read_csv("data/targets.csv").squeeze("columns")
+features = pd.read_csv("features.csv")
+targets = pd.read_csv("targets.csv").squeeze("columns")
 
 X_bal, y_bal = RandomOverSampler(sampling_strategy=P["sampler"]["strategy"],
                                  random_state=P["split"]["random_state"]).fit_resample(features, targets)
@@ -22,7 +22,7 @@ X_train, X_test, y_train, y_test = train_test_split(X_enc, y_bal,
                                                     random_state=P["split"]["random_state"])
 
 Path("data/processed").mkdir(parents=True, exist_ok=True)
-pd.DataFrame(X_train).to_csv("data/processed/X_train_v1.csv", index=False)
-pd.DataFrame(y_train).to_csv("data/processed/y_train_v1.csv", index=False)
-pd.DataFrame(X_test ).to_csv("data/processed/X_test_v1.csv",  index=False)
-pd.DataFrame(y_test ).to_csv("data/processed/y_test_v1.csv",  index=False)
+pd.DataFrame(X_train).to_csv("X_train_v1.csv", index=False)
+pd.DataFrame(y_train).to_csv("y_train_v1.csv", index=False)
+pd.DataFrame(X_test ).to_csv("X_test_v1.csv",  index=False)
+pd.DataFrame(y_test ).to_csv("y_test_v1.csv",  index=False)
