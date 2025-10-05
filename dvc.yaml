@@ -3,8 +3,8 @@ stages:
     cmd: python preprocess.py
     deps:
       - preprocess.py
-      - features.csv
-      - targets.csv
+      - features_v1.csv
+      - targets_v1.csv
     params:
       - split
       - sampler
